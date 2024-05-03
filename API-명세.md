@@ -65,7 +65,7 @@ body: `application/json`, `multipart/form-data`
 |productId|integer|조회할 상품의 아이디|
 
 ---
-## 주문
+### 주문
 
 #### 주문하기 폼 불러오기
 - Http Method: `POST`
