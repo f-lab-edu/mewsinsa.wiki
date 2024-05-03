@@ -118,6 +118,38 @@ body: `application/json`, `multipart/form-data`
 }
 ```
 
+#### 주문 취소 하기
+- Http Method: `POST`
+- URI: `/orders/cancel-order/{orderedProductId}`
+- Header: `Authrization` - Access Token
+
+#### 주문에서 배송지 정보 변경하기
+- Http Method: `PATCH`
+- URI: `/orders/update-address/{orderedProductId}`
+- Header: `Authrization` - Access Token
+
+```json
+{
+  "receiverName": "김00",
+  "receiverPhone": "010-1234-5678",
+  "receiverAddress": "서울시 강동구 ~~~"
+}
+```
+
+#### 주문 정보 조회하기
+- Http Method: `GET`
+- URI: `/orders/{orderId}`
+- Header: `Authrization` - Access Token
+
+#### 주문 이력 정보(출고, 배송 현황 등) 조회하기
+- Http Method: `GET`
+- URI: `/orders/ordered-products/{orderedProductId}/history`
+- Header: `Authrization` - Access Token
+
+#### 특정 회원의 주문 내역 조회하기
+- Http Method: `GET`
+- URI: `/orders/members/{memberId}`
+- Header: `Authrization` - Access Token
 
 ## 관리자 전용 API
 
