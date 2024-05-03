@@ -54,6 +54,7 @@ body: `application/json`, `multipart/form-data`
 |count|integer|한 페이지에 보여질 상품 개수|
 
 
+
 #### 상품 디테일 정보 보기
 - Http Method: `GET`
 - URI: `display/products/detail/{productId}`
@@ -63,6 +64,59 @@ body: `application/json`, `multipart/form-data`
 |------|---|---|
 |productId|integer|조회할 상품의 아이디|
 
+---
+## 주문
+
+#### 주문하기 폼 불러오기
+- Http Method: `POST`
+- URI: `/orders/form`
+- Header: `Authrization` - Access Token
+
+```json
+{
+  "ordered_product_list": [
+    {
+      "product_option_id": 1,
+      "quantity": 2
+    },
+    {
+      "product_option_id": 13,
+      "quantity": 1
+    },
+    {
+      "product_option_id": 20,
+      "quantity": 1
+    }
+  ]
+}
+```
+
+#### 주문 하기
+- Http Method: `POST`
+- URI: `/orders`
+- Header: `Authrization` - Access Token
+```json
+{
+  "receiver_address": "서울시 송파구 ~~~",
+  "receiver_name": "김00",
+  "receiver_phone": "010-1234-1234",
+  "ordered_product_list": [
+    {
+      "product_id": 1,
+      "product_option_id": 1,
+      "quantity": 2,
+      "coupon_id": 22,
+      "points": 100,
+      "coupon_discount_amount": 10,
+      "piece_original_price": 10000,
+      "piece_promotion_price": 8000,
+      "piece_tier_discount_amount": 200
+    }
+  ],
+  "used_points": 1000,
+  "use_points_in_advance": false
+}
+```
 
 
 ## 관리자 전용 API
