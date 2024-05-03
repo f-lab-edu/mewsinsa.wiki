@@ -151,6 +151,29 @@ body: `application/json`, `multipart/form-data`
 - URI: `/orders/members/{memberId}`
 - Header: `Authrization` - Access Token
 
+### 쿠폰
+
+#### 배포 중인 쿠폰 목록 조회하기
+- Http Method: `GET`
+- URI: `/coupons`
+- Query Parameters:
+|이름|타입|설명|
+|------|---|---|
+|page|integer|페이지 번호(입력하지 않을 시 1)|
+
+
+#### 쿠폰 발급 받기
+- Http Method: `POST`
+- URI: `/coupons/{couponId}/issue`
+- Header: `Authorization` - Access Token
+
+#### 상품에 적용 가능한 모든 쿠폰 목록 조회
+- Http Method: `GET`
+- URI: `/coupons/products/{productId}`
+
+---
+##
+
 ## 관리자 전용 API
 
 ### 상품
